@@ -40,3 +40,11 @@ services:
 volumes:
   redis-data:
   sqlite-data:
+
+# Explicit subnet: this host has exhausted Docker's default address pools.
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.31.254.0/24
