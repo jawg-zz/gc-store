@@ -5,15 +5,21 @@ Lago payment gateway at `https://lago-pay.spidmax.win` (M-Pesa STK push + Paysta
 
 ## Catalogue
 
-18 items across 8 categories: Polo Shirts, Classic T-Shirts, Ladies' Tops, Bodysuits,
-Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
+18 items across 8 canonical categories: Polo Shirts, Classic T-Shirts, Ladies' Tops,
+Bodysuits, Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
 
-12 items have real photos from the Georgina Collections WhatsApp group. 6 are
-`comingSoon` placeholders (Bodysuits, Bra Tops, Crochet Tops x2, Crochet Accessories,
-Hoodies & Sweatpants): they render as typographic tiles with a `Coming soon` badge
-and a `Notify me` link (WhatsApp to +254759899617) instead of an add-to-bag button.
-Coming-soon items can never enter the cart or checkout — enforced client-side
-(they are not addable) and server-side (`POST /api/checkout` rejects them).
+Catalogue follows ecommerce modelling conventions: stable `GC-*` SKUs that survive
+renames, `categoryId` + display label, whole-KES integer prices, explicit `available`
+status and optional size options. See `categoryDefs` in `products.js`.
+
+12 items have the shop's own photos from the WhatsApp group. 6 previously
+photo-less items now use **licensed representative stock photos** (Bodysuit, Bra Top,
+Crochet Halter Top, Crochet Cowl Top, Crochet Tote, Hoodie) so the whole catalogue is
+shoppable; each is labelled `Representative photo` in the UI and credited in
+`public/product-attribution.json`. These MUST be replaced with Paulah's own product
+shots before launch. Items with `available: false` still render as typographic tiles
+with a `Notify me` WhatsApp link (+254759899617) and are refused by checkout both
+client- and server-side (the legacy `comingSoon` flag is also honoured for old carts).
 
 ## Browsing
 
@@ -52,9 +58,10 @@ server-side against the catalogue; the browser cannot set amounts.
 - `LAGO_ADD_ON_CODE` (default `georgina-collections`)
 - `PORT` (default 3000)
 
-Images in `public/products/` are the shop's own photos from the Georgina Collections
-WhatsApp group. Prices are placeholders — the 6 coming-soon items still need
-Paulah's confirmation before launch.
+Images in `public/products/` are mostly the shop's own photos from the WhatsApp
+group; six representative stock photos are credited in `public/product-attribution.json`
+and must be swapped for Paulah's own shots. All prices are placeholders pending
+Paulah's confirmation.
 
 ## M-Pesa status
 

@@ -33,6 +33,11 @@ function tileInitial(p) {
   const src = (p.category || p.name || 'G').trim();
   return esc((src.charAt(0) || 'G').toUpperCase());
 }
+// Derive availability from either the current flag or the legacy one so an
+// old cached /api/products response cannot add an unavailable item.
+function isAvailable(p) {
+  return p && p.available !== false && !p.comingSoon;
+}
 
 function renderFilters() {
   const el = document.getElementById('filters');
@@ -69,8 +74,9 @@ function renderProducts() {
     const media = p.image
       ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`
       : `<div class="product-placeholder" aria-hidden="true"><span>${tileInitial(p)}</span></div>`;
-    const badge = p.comingSoon ? 'Coming soon' : p.badge;
-    const action = p.comingSoon
+    const available = isAvailable(p);
+    const badge = !available ? 'Coming soon' : (p.stockPhoto ? 'Representative photo' : p.badge);
+    const action = !available
       ? `<a class="notify-button" href="${esc(notifyUrl(p.name))}" target="_blank" rel="noopener">Notify me</a>`
       : `<button class="add-button" data-add="${esc(p.id)}">Add to bag — ${money(p.price)}</button>`;
     return `
@@ -94,7 +100,7 @@ function renderProducts() {
 
 function addToCart(id) {
   const product = state.products.find((p) => p.id === id);
-  if (!product || product.comingSoon) return;
+  if (!isAvailable(product)) return;
   const line = state.cart.find((l) => l.id === id);
   if (line) line.quantity += 1;
   else state.cart.push({ id, quantity: 1 });

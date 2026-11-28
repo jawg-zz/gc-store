@@ -1,196 +1,186 @@
 'use strict';
 
-// Georgina Collections catalogue. Prices are in Kenyan shillings (whole KES).
-// Photos are the store's own product shots pulled from the Georgina Collections
-// WhatsApp group; the lookbook panels are used for editorial/category tiles.
+// Georgina Collections catalogue.
+//
+// Model notes (ecommerce best practice):
+// - `id` is a stable SKU, never derived from a display name; renaming a product
+//   must not break a customer's cart or a Lago invoice.
+// - `categoryId` is the canonical key; `category` is its display label.
+// - `price` is a whole-number amount in KES (minor units are applied only when
+//   the invoice is created inside gateway.js).
+// - `available: false` means the item is real but out of stock / awaiting photos;
+//   the storefront shows a WhatsApp "Notify me" link and the checkout API refuses it.
+// - `image: null` is allowed only when `available: false`.
+// - `badge` is optional merchandising metadata; `description` is customer-facing.
+//
+// Own-brand photos live in public/products. Six representative stock photos are
+// licensed (with attribution in public/product-attribution.json) and MUST be
+// replaced with Paulah's own shots before the store is presented as final.
+
+const CURRENCY = 'KES';
+
+const categoryDefs = [
+  { id: 'polos', label: 'Polo Shirts', blurb: 'Sharp, classic and endlessly wearable.' },
+  { id: 'tees', label: 'Classic T-Shirts', blurb: 'Everyday staples with a little personality.' },
+  { id: 'ladies-tops', label: "Ladies' Tops", blurb: 'Classy, comfy and easy to style.' },
+  { id: 'bodysuits', label: 'Bodysuits', blurb: 'Smooth, flattering everyday layers.' },
+  { id: 'bra-tops', label: 'Bra Tops', blurb: 'Soft support for every day.' },
+  { id: 'crochet-tops', label: 'Crochet Tops', blurb: 'Handmade texture, effortless style.' },
+  { id: 'crochet-accessories', label: 'Crochet Accessories', blurb: 'Handmade bags and finishing touches.' },
+  { id: 'hoodies', label: 'Hoodies & Sweatpants', blurb: 'Cosy, relaxed and ready for anywhere.' },
+];
 
 const products = [
+  // --- Polo shirts -------------------------------------------------------
   {
-    id: 'polo-navy-3',
-    name: 'Classic Polo — Navy 3',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-navy-3.jpg',
-    badge: 'Bestseller',
+    id: 'GC-POLO-NVY3', name: 'Classic Polo — Navy 3', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-navy-3.jpg', badge: 'Bestseller', available: true,
     description: 'A crisp navy polo with the signature 3 detail. Smart, comfortable and easy to style for any occasion.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-navy-stripe',
-    name: 'Striped Polo — Navy',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-navy-stripe.jpg',
-    badge: '',
+    id: 'GC-POLO-NVYSTR', name: 'Striped Polo — Navy', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-navy-stripe.jpg', badge: '', available: true,
     description: 'Fine white stripes on deep navy. A timeless, versatile polo that works with jeans or chinos.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-white',
-    name: 'Classic Polo — White',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-white.jpg',
-    badge: 'New',
+    id: 'GC-POLO-WHT', name: 'Classic Polo — White', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-white.jpg', badge: 'New', available: true,
     description: 'Clean, minimal and endlessly wearable. The white polo every wardrobe needs.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-pink',
-    name: 'Classic Polo — Pink',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-pink.jpg',
-    badge: '',
+    id: 'GC-POLO-PNK', name: 'Classic Polo — Pink', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-pink.jpg', badge: '', available: true,
     description: 'A soft pink polo with a relaxed feel. Dress it up or down — it always lands well.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-blue-ana',
-    name: 'Polo — Royal Blue',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-blue-ana.jpg',
-    badge: '',
+    id: 'GC-POLO-RYL', name: 'Polo — Royal Blue', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-blue-ana.jpg', badge: '', available: true,
     description: 'Rich royal blue with a minimal chest mark. Bold without trying too hard.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-white-stripe',
-    name: 'Striped Polo — White / Navy',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-white-stripe.jpg',
-    badge: '',
+    id: 'GC-POLO-WHTSTR', name: 'Striped Polo — White / Navy', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-white-stripe.jpg', badge: '', available: true,
     description: 'Navy and red stripes on a white base. A sporty, classic look that never expires.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-blue-heavy',
-    name: 'Polo — Deep Blue',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-blue-heavy.jpg',
-    badge: '',
+    id: 'GC-POLO-DBL', name: 'Polo — Deep Blue', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-blue-heavy.jpg', badge: '', available: true,
     description: 'A deep blue polo with a clean, confident fit. Made for everyday wear.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'polo-red-3',
-    name: 'Polo — Red 3',
-    category: 'Polo Shirts',
-    price: 1800,
-    image: '/products/polo-red-3.jpg',
-    badge: '',
+    id: 'GC-POLO-RED3', name: 'Polo — Red 3', categoryId: 'polos', category: 'Polo Shirts',
+    price: 1800, image: '/products/polo-red-3.jpg', badge: '', available: true,
     description: 'Statement red with the number 3 detail. For the days you want to stand out.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
+
+  // --- Classic / unisex tees --------------------------------------------
   {
-    id: 'tee-cloqs-navy',
-    name: 'Classic Tee — Cloqs Navy',
-    category: 'Classic T-Shirts',
-    price: 1200,
-    image: '/products/tee-cloqs-navy.jpg',
-    badge: 'Bestseller',
+    id: 'GC-TEE-CLOQ', name: 'Classic Tee — Cloqs Navy', categoryId: 'tees', category: 'Classic T-Shirts',
+    price: 1200, image: '/products/tee-cloqs-navy.jpg', badge: 'Bestseller', available: true,
     description: 'A navy everyday tee with a subtle Cloqs print. Simple, stylish, versatile.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'tee-gecko-navy',
-    name: 'Classic Tee — Gecko Navy',
-    category: 'Classic T-Shirts',
-    price: 1200,
-    image: '/products/tee-gecko-navy.jpg',
-    badge: '',
+    id: 'GC-TEE-GECKO', name: 'Classic Tee — Gecko Navy', categoryId: 'tees', category: 'Classic T-Shirts',
+    price: 1200, image: '/products/tee-gecko-navy.jpg', badge: '', available: true,
     description: 'Playful gecko graphic on a deep navy tee. Casual and full of character.',
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
+
+  // --- Ladies' tops ------------------------------------------------------
   {
-    id: 'ladies-top-1',
-    name: "Ladies' Top — Classy Fit 1",
-    category: "Ladies' Tops",
-    price: 300,
-    image: '/products/ladies-tops-1.jpg',
-    badge: 'New',
+    id: 'GC-LADY-01', name: "Ladies' Top — Classy Fit 1", categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/ladies-tops-1.jpg', badge: 'New', available: true,
     description: "A classy ladies' top with a flattering everyday fit. Easy to dress up or down.",
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'ladies-top-2',
-    name: "Ladies' Top — Classy Fit 2",
-    category: "Ladies' Tops",
-    price: 300,
-    image: '/products/ladies-tops-2.jpg',
-    badge: 'New',
+    id: 'GC-LADY-02', name: "Ladies' Top — Classy Fit 2", categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/ladies-tops-2.jpg', badge: 'New', available: true,
     description: "Another classy ladies' top in a soft, comfortable cut. Pairs well with jeans or skirts.",
-    comingSoon: false,
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+
+  // --- Bodysuits ---------------------------------------------------------
+  {
+    id: 'GC-BODY-CLS', name: 'Classic Everyday Bodysuit', categoryId: 'bodysuits', category: 'Bodysuits',
+    price: 250, image: '/products/bodysuit-classic.jpg', badge: 'Representative photo', available: true,
+    description: 'A smooth, flattering bodysuit that stays tucked and works with jeans, trousers or skirts.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+    stockPhoto: true,
+  },
+
+  // --- Bra tops ----------------------------------------------------------
+  {
+    id: 'GC-BRA-CMP', name: 'Comfort Bra Top', categoryId: 'bra-tops', category: 'Bra Tops',
+    price: 300, image: '/products/bra-top-comfort.jpg', badge: 'Representative photo', available: true,
+    description: 'A soft, comfy bra top for everyday wear or light workouts.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+    stockPhoto: true,
+  },
+
+  // --- Crochet tops ------------------------------------------------------
+  {
+    id: 'GC-CRO-HALT', name: 'Crochet Halter Top', categoryId: 'crochet-tops', category: 'Crochet Tops',
+    price: 350, image: '/products/crochet-halter.jpg', badge: 'Representative photo', available: true,
+    description: 'Handmade-style crochet texture for warm days and relaxed, layered looks.',
+    options: { size: ['S', 'M', 'L'] },
+    stockPhoto: true,
   },
   {
-    id: 'bodysuit-classic',
-    name: 'Classic Bodysuit',
-    category: 'Bodysuits',
-    price: 250,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A smooth, supportive bodysuit that stays tucked and flatters every figure. Photos coming soon.',
-    comingSoon: true,
+    id: 'GC-CRO-COWL', name: 'Crochet Cowl Top', categoryId: 'crochet-tops', category: 'Crochet Tops',
+    price: 450, image: '/products/crochet-cowl.jpg', badge: 'Representative photo', available: true,
+    description: 'A cosy crochet piece with a soft drape — a statement layer for cooler evenings.',
+    options: { size: ['S', 'M', 'L'] },
+    stockPhoto: true,
   },
+
+  // --- Crochet accessories ----------------------------------------------
   {
-    id: 'bra-top-sport',
-    name: 'Comfort Bra Top',
-    category: 'Bra Tops',
-    price: 300,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A soft, comfy bra top for everyday wear or light workouts. Photos coming soon.',
-    comingSoon: true,
+    id: 'GC-CRO-TOTE', name: 'Handmade Crochet Tote', categoryId: 'crochet-accessories', category: 'Crochet Accessories',
+    price: 450, image: '/products/crochet-tote.jpg', badge: 'Representative photo', available: true,
+    description: 'Roomy, sturdy and full of character — a handmade tote that carries your essentials in style.',
+    options: {},
+    stockPhoto: true,
   },
+
+  // --- Hoodies & sweatpants ---------------------------------------------
   {
-    id: 'crochet-halter-top',
-    name: 'Crochet Halter Top',
-    category: 'Crochet Tops',
-    price: 350,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A handmade crochet halter top, perfect for warm days and beach outings. Photos coming soon.',
-    comingSoon: true,
-  },
-  {
-    id: 'crochet-cowl-top',
-    name: 'Crochet Cowl Top',
-    category: 'Crochet Tops',
-    price: 450,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A cosy handmade crochet cowl top with a soft drape. Photos coming soon.',
-    comingSoon: true,
-  },
-  {
-    id: 'crochet-tote-bag',
-    name: 'Crochet Tote Handbag',
-    category: 'Crochet Accessories',
-    price: 450,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A handmade crochet tote handbag — roomy, sturdy and full of character. Photos coming soon.',
-    comingSoon: true,
-  },
-  {
-    id: 'hoodie-classic',
-    name: 'Classic Hoodie Jumper',
-    category: 'Hoodies & Sweatpants',
-    price: 450,
-    image: null,
-    badge: 'Coming soon',
-    description: 'A warm, comfy hoodie jumper for chilly days and laid-back weekends. Photos coming soon.',
-    comingSoon: true,
+    id: 'GC-HOD-CLS', name: 'Classic Hoodie Jumper', categoryId: 'hoodies', category: 'Hoodies & Sweatpants',
+    price: 450, image: '/products/hoodie-classic.jpg', badge: 'Representative photo', available: true,
+    description: 'A warm, comfy hoodie for chilly days and laid-back weekends.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+    stockPhoto: true,
   },
 ];
 
-const categories = ['All', 'Polo Shirts', 'Classic T-Shirts', "Ladies' Tops", 'Bodysuits', 'Bra Tops', 'Crochet Tops', 'Crochet Accessories', 'Hoodies & Sweatpants'];
+// Canonical ordering: All first, then categoryDefs order.
+const categories = ['All', ...categoryDefs.map((c) => c.label)];
 
 function findById(id) {
   return products.find((p) => p.id === id) || null;
 }
+function findCategoryById(id) {
+  return categoryDefs.find((c) => c.id === id) || null;
+}
+function formatPrice(kes) {
+  return `${CURRENCY} ${Number(kes).toLocaleString('en-KE')}`;
+}
 
-module.exports = { products, categories, findById };
+module.exports = {
+  products,
+  categories,
+  categoryDefs,
+  currency: CURRENCY,
+  findById,
+  findCategoryById,
+  formatPrice,
+};

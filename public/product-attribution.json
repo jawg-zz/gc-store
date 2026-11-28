@@ -1,0 +1,47 @@
+{
+  "note": "Photos in public/products marked below are representative stock photos, not Georgina Collections own product shots. Replace with Paulah's real photos before launch. Each entry gives source and license; credit must be retained if the photo remains in use.",
+  "images": [
+    {
+      "file": "bodysuit-classic.jpg",
+      "title": "Folk like shirt bodysuit with short puffed sleeves in white",
+      "artist": "Tobias ToMar Maier",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Folk_like_shirt_bodysuit_with_short_puffed_sleeves_in_white.jpg"
+    },
+    {
+      "file": "bra-top-comfort.jpg",
+      "title": "Lecien Bukatsu half top sports bra 5",
+      "artist": "Wikimedia Commons contributor",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lecien_Bukatsu_half_top_sports_bra_5.jpg"
+    },
+    {
+      "file": "crochet-halter.jpg",
+      "title": "Crocheted jacket in spectrum colours (representative crochet knitwear)",
+      "artist": "Marianne Grootenboer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Heuplange_gehaakte_jas_van_verticaal_uitwaaierende_banen_in_spectrumkleuren_met_zwarte_belijning_en_langs_hals"
+    },
+    {
+      "file": "crochet-cowl.jpg",
+      "title": "Blouse (AM 1995.87.1-1)",
+      "artist": "Unknown author",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blouse_(AM_1995.87.1-1).jpg"
+    },
+    {
+      "file": "crochet-tote.jpg",
+      "title": "Handmade crochet handbag",
+      "artist": "NOVICA / cdnbusiness",
+      "license": "CC BY-NC 2.0",
+      "source": "https://www.flickr.com/photos/36288479@N00/326541897"
+    },
+    {
+      "file": "hoodie-classic.jpg",
+      "title": "Hoodie with Rabbits in Mark Formel Shop, Minsk",
+      "artist": "Tess Mattew",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:2025.01.21_Hoodie_with_Rabbits_in_Mark_Formel_Shop_Minsk_Belarus.jpg"
+    }
+  ]
+}
