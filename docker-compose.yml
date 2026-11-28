@@ -12,8 +12,8 @@ services:
       LAGO_URL: ${LAGO_URL:-}
       LAGO_API_KEY: ${LAGO_API_KEY:-}
       LAGO_ADD_ON_CODE: ${LAGO_ADD_ON_CODE:-georgina-collections}
-      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
-      SQLITE_PATH: ${SQLITE_PATH:-/data/orders.db}
+      REDIS_URL: redis://:${REDIS_PASSWORD:-gc-redis-local}@redis:6379
+      SQLITE_PATH: /data/orders.db
     depends_on:
       redis:
         condition: service_healthy
@@ -26,29 +26,37 @@ services:
     volumes:
       - sqlite-data:/data
     networks:
+      - default
       - dokploy-network
 
   redis:
     image: redis:7-alpine
+    command: ["sh", "-c", "redis-server --requirepass \"$$REDIS_PASSWORD\""]
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-gc-redis-local}
     volumes:
       - redis-data:/data
-    networks:
-      - dokploy-network
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test: ["CMD", "sh", "-c", "redis-cli -a $$REDIS_PASSWORD ping | grep -q PONG"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
+    networks:
+      - default
 
 volumes:
   redis-data:
   sqlite-data:
 
-
-# Reuse Dokploy's existing external network: this host has exhausted Docker's
-# default bridge address pools, so the stack must not create a new network.
 networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        # Explicit unused subnet: this host's Docker predefined pools are
+        # exhausted, so the auto-assigned network fails to create.
+        - subnet: 10.1.0.0/24
   dokploy-network:
     name: dokploy-network
     external: true
