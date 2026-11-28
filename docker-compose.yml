@@ -25,11 +25,15 @@ services:
       start_period: 20s
     volumes:
       - sqlite-data:/data
+    networks:
+      - dokploy-network
 
   redis:
     image: redis:7-alpine
     volumes:
       - redis-data:/data
+    networks:
+      - dokploy-network
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -41,10 +45,10 @@ volumes:
   redis-data:
   sqlite-data:
 
-# Explicit subnet: this host has exhausted Docker's default address pools.
+
+# Reuse Dokploy's existing external network: this host has exhausted Docker's
+# default bridge address pools, so the stack must not create a new network.
 networks:
-  default:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: 172.16.7.0/24
+  dokploy-network:
+    name: dokploy-network
+    external: true
