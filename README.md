@@ -5,7 +5,7 @@ Lago payment gateway at `https://lago-pay.spidmax.win` (M-Pesa STK push + Paysta
 
 ## Catalogue
 
-26 items across 8 canonical categories: Polo Shirts, Classic T-Shirts, Ladies' Tops,
+34 items across 8 canonical categories: Polo Shirts, Classic T-Shirts, Ladies' Tops,
 Bodysuits, Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
 
 Catalogue follows ecommerce modelling conventions: stable `GC-*` SKUs that survive

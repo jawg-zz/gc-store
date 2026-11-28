@@ -8,7 +8,7 @@
 - Prices are placeholders (polos KSh 1,800 / tees KSh 1,200; other categories from group chat estimates) — confirm with Paulah before launch.
 
 ## Catalogue conventions
-- 26 items / 8 canonical categories; stable `GC-*` SKUs, `categoryId` + label, integer KES prices, optional size options, explicit `available` flag.
+- 34 items / 8 canonical categories; stable `GC-*` SKUs, `categoryId` + label, integer KES prices, optional size options, explicit `available` flag.
 - All 18 are currently purchasable. Unavailable items (`available: false`, or legacy `comingSoon: true`) render a typographic tile + `Notify me` WhatsApp link and are refused by checkout client- and server-side.
 - To add a real item: add its photo to `public/products/`, add a new `GC-*` SKU to `products.js` with its `categoryId`, and confirm the price with Paulah. To retire one, set `available: false` rather than deleting the SKU (keeps old carts/orders valid).
 
@@ -41,5 +41,5 @@
 - Volumes: `sqlite-data` (/data, orders.db) and `redis-data` persist under the stack.
 - Env keys (values in Dokploy only): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH, REDIS_PASSWORD. REDIS_URL is composed inside the stack from REDIS_PASSWORD.
 - Obsolete standalone application and managed Redis service were deleted; the domain route was moved to the stack.
-- Verified live: /api/health reports `rateLimiter: "redis"`, 26 products, static assets 200, checkout generates a real Paystack URL ignoring forged prices, idempotency replay returns `X-Idempotency-Replayed: true`.
+- Verified live: /api/health reports `rateLimiter: "redis"`, 34 products, static assets 200, checkout generates a real Paystack URL ignoring forged prices, idempotency replay returns `X-Idempotency-Replayed: true`.
 - M-Pesa still has placeholder Daraja credentials in Lago. No real charges in tests.

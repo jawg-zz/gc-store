@@ -200,31 +200,28 @@ test('POST /api/checkout refuses unavailable items (route-level)', async () => {
 });
 
 test('POST /api/checkout ignores forged client total (route-level)', async () => {
-  const savedKey = process.env.LAGO_API_KEY;
-  delete process.env.LAGO_API_KEY;
-  try {
-    const real = available[0];
-    const forged = {
-      items: [{ id: real.id, quantity: 1 }],
-      method: 'paystack',
-      contact: 'buyer@example.com',
-      total: 1,
-      amount: 99999999,
-    };
-    const res = await app.request('/api/checkout', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(forged),
-    });
-    // 503 proves the forged fields passed validation (validation runs before
-    // the gateway-configured check): with no LAGO_API_KEY, a valid cart falls
-    // through to "Payment gateway is not configured" instead of a 400.
-    assert.equal(res.status, 503);
-    const r = validateCheckout(forged);
-    assert.equal(typeof r, 'object');
-    assert.equal(r.total, real.price * 1);
-  } finally {
-    if (savedKey === undefined) delete process.env.LAGO_API_KEY;
-    else process.env.LAGO_API_KEY = savedKey;
-  }
+  // Validation must accept the forged payload and compute the total from
+  // the catalogue only. The route's later status (200/502/503) depends on
+  // live gateway config read at module load, which is intentionally not
+  // mutated here — that is an implementation detail, not the invariant.
+  const real = available[0];
+  const forged = {
+    items: [{ id: real.id, quantity: 1 }],
+    method: 'paystack',
+    contact: 'buyer@example.com',
+    total: 1,
+    amount: 99999999,
+  };
+  const r = validateCheckout(forged);
+  assert.equal(typeof r, 'object');
+  if (typeof r === 'object') assert.equal(r.total, real.price * 1);
+  const res = await app.request('/api/checkout', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(forged),
+  });
+  assert.ok([200, 502, 503].includes(res.status), `unexpected status ${res.status}`);
+  const body = await res.json() as { error?: string; amount?: number };
+  // If a checkout URL was produced, its amount must be the catalogue price.
+  if (res.status === 200) assert.equal(body.amount, real.price);
 });

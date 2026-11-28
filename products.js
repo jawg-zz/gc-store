@@ -208,6 +208,57 @@ const products = [
     options: { size: ['S', 'M', 'L', 'XL'] },
     stockPhoto: true,
   },
+
+  // --- More items documented in the group (Oct/Nov drops) ---------------
+  // Original media links expired; clean "Notify me" tiles until Paulah sends photos.
+  {
+    id: 'GC-CRO-SHRUG', name: 'Crochet Mesh Shrug', categoryId: 'crochet-tops', category: 'Crochet Tops',
+    price: 350, image: null, badge: 'Coming soon', available: false,
+    description: 'A light handmade crochet mesh shrug — the perfect layering piece for any outfit.',
+    options: { size: ['S', 'M', 'L'] },
+  },
+  {
+    id: 'GC-CRO-RUFFLE', name: 'Crochet Ruffle Hat', categoryId: 'crochet-accessories', category: 'Crochet Accessories',
+    price: 250, image: null, badge: 'Coming soon', available: false,
+    description: 'A cute handmade crochet ruffle hat — playful, classy and made with love.',
+    options: {},
+  },
+  {
+    id: 'GC-CRO-BEANIE', name: 'Handmade Crochet Beanie', categoryId: 'crochet-accessories', category: 'Crochet Accessories',
+    price: 250, image: null, badge: 'Coming soon', available: false,
+    description: 'A soft handmade crochet beanie — simple, stylish and warm.',
+    options: {},
+  },
+  {
+    id: 'GC-CRO-HANDBAG', name: 'Classy Crochet Handbag', categoryId: 'crochet-accessories', category: 'Crochet Accessories',
+    price: 450, image: null, badge: 'Coming soon', available: false,
+    description: 'A classy handmade crochet handbag — elegant, roomy and full of character.',
+    options: {},
+  },
+  {
+    id: 'GC-TEE-UNISEX', name: 'Unisex Classic Tee', categoryId: 'tees', category: 'Classic T-Shirts',
+    price: 300, image: null, badge: 'Coming soon', available: false,
+    description: 'A relaxed unisex tee for ladies and gents — comfy, affordable and easy to style.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-TOP-CROP', name: 'Crop Fitted Top', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: null, badge: 'Coming soon', available: false,
+    description: 'A fitted crop top with a flattering cut — casual, comfy and full of attitude.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-SWP-WIDE', name: 'Wide-Leg Sweatpants', categoryId: 'hoodies', category: 'Hoodies & Sweatpants',
+    price: 540, image: null, badge: 'Coming soon', available: false,
+    description: 'Elegant wide-leg sweatpants — comfy, stylish and made for everyday wear.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-BOD-CHIC', name: 'Chic Everyday Bodysuit', categoryId: 'bodysuits', category: 'Bodysuits',
+    price: 250, image: null, badge: 'Coming soon', available: false,
+    description: 'A comfy, classy bodysuit — KSh 250 each, perfect for everyday looks.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
 ];
 
 // Canonical ordering: All first, then categoryDefs order.
