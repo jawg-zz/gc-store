@@ -4,11 +4,11 @@
 - URL: https://georgina.spidmax.win
 - GitHub: https://github.com/jawg-zz/gc-store
 - Dokploy applicationId: G9zpvWLXPqGY5ahFdbt4g (project Spidmax / production)
-- Images: 12 real shop photos from the Georgina Collections WhatsApp group (polos, tees, ladies' tops) + 6 licensed representative stock photos for Bodysuit, Bra Top, Crochet Tops ×2, Crochet Tote and Hoodie. Stock photos are credited in `public/product-attribution.json` and labelled `Representative photo` in the UI — replace with Paulah's own shots before launch.
+- Images: 20 real shop photos from the Georgina Collections WhatsApp group (polos, tees, 10 ladies' tops with prices from the group, real bra top) + 5 licensed representative stock photos for Bodysuit, Crochet Tops ×2, Crochet Tote and Hoodie. Stock photos are credited in `public/product-attribution.json` and labelled `Representative photo` in the UI — replace with Paulah's own shots before launch.
 - Prices are placeholders (polos KSh 1,800 / tees KSh 1,200; other categories from group chat estimates) — confirm with Paulah before launch.
 
 ## Catalogue conventions
-- 18 items / 8 canonical categories; stable `GC-*` SKUs, `categoryId` + label, integer KES prices, optional size options, explicit `available` flag.
+- 26 items / 8 canonical categories; stable `GC-*` SKUs, `categoryId` + label, integer KES prices, optional size options, explicit `available` flag.
 - All 18 are currently purchasable. Unavailable items (`available: false`, or legacy `comingSoon: true`) render a typographic tile + `Notify me` WhatsApp link and are refused by checkout client- and server-side.
 - To add a real item: add its photo to `public/products/`, add a new `GC-*` SKU to `products.js` with its `categoryId`, and confirm the price with Paulah. To retire one, set `available: false` rather than deleting the SKU (keeps old carts/orders valid).
 

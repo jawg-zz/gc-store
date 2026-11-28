@@ -5,15 +5,16 @@ Lago payment gateway at `https://lago-pay.spidmax.win` (M-Pesa STK push + Paysta
 
 ## Catalogue
 
-18 items across 8 canonical categories: Polo Shirts, Classic T-Shirts, Ladies' Tops,
+26 items across 8 canonical categories: Polo Shirts, Classic T-Shirts, Ladies' Tops,
 Bodysuits, Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
 
 Catalogue follows ecommerce modelling conventions: stable `GC-*` SKUs that survive
 renames, `categoryId` + display label, whole-KES integer prices, explicit `available`
 status and optional size options. See `categoryDefs` in `products.js`.
 
-12 items have the shop's own photos from the WhatsApp group. 6 previously
-photo-less items now use **licensed representative stock photos** (Bodysuit, Bra Top,
+20 items have the shop's own photos from the WhatsApp group (including 10 new
+ladies' tops and a real bra top found in the group media). 5 previously
+photo-less items still use **licensed representative stock photos** (Bodysuit, Bra Top,
 Crochet Halter Top, Crochet Cowl Top, Crochet Tote, Hoodie) so the whole catalogue is
 shoppable; each is labelled `Representative photo` in the UI and credited in
 `public/product-attribution.json`. These MUST be replaced with Paulah's own product

@@ -96,16 +96,65 @@ const products = [
   },
 
   // --- Ladies' tops ------------------------------------------------------
+  // Real shop photos from the group (Nov 27 drop), prices from the captions.
   {
-    id: 'GC-LADY-01', name: "Ladies' Top — Classy Fit 1", categoryId: 'ladies-tops', category: "Ladies' Tops",
-    price: 300, image: '/products/ladies-tops-1.jpg', badge: 'New', available: true,
-    description: "A classy ladies' top with a flattering everyday fit. Easy to dress up or down.",
+    id: 'GC-LADY-01', name: "Ribbed Tee — White / Red Stripe", categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/lady-stripe-red-white-300.jpg', badge: 'Bestseller', available: true,
+    description: 'A fitted ribbed tee with a red and navy stripe band. Fresh, sporty and easy to wear.',
     options: { size: ['S', 'M', 'L', 'XL'] },
   },
   {
-    id: 'GC-LADY-02', name: "Ladies' Top — Classy Fit 2", categoryId: 'ladies-tops', category: "Ladies' Tops",
-    price: 300, image: '/products/ladies-tops-2.jpg', badge: 'New', available: true,
-    description: "Another classy ladies' top in a soft, comfortable cut. Pairs well with jeans or skirts.",
+    id: 'GC-LADY-02', name: 'Ribbed Tee — Soft Pink', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: '/products/lady-pink-ribbed-250.jpg', badge: '', available: true,
+    description: 'A soft pink ribbed top with a gently flared sleeve — effortless everyday style.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-LADY-03', name: 'Ribbed Tee — Pink “Whatever”', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: '/products/lady-pink-whatever-250.jpg', badge: 'New', available: true,
+    description: 'A playful pink ribbed tee with a small Whatever print. Casual and full of attitude.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-LADY-04', name: 'Ruched Top — Emerald Green', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/lady-green-ruched-300.jpg', badge: 'New', available: true,
+    description: 'A deep green ruched long-sleeve top with a tie front. Flattering and statement-making.',
+    options: { size: ['S', 'M', 'L'] },
+  },
+  {
+    id: 'GC-LADY-05', name: 'Long-Sleeve Top — Mauve', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/lady-mauve-long-300.jpg', badge: '', available: true,
+    description: 'A soft mauve ribbed long-sleeve top — clean, simple and endlessly wearable.',
+    options: { size: ['S', 'M', 'L'] },
+  },
+  {
+    id: 'GC-LADY-06', name: 'Wrap Top — Warm Peach', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: '/products/lady-orange-wrap-250.jpg', badge: 'New', available: true,
+    description: 'A warm peach wrap-style top with a tie front. Flattering, comfortable and easy to style.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-LADY-07', name: 'Printed Tee — Pink Leopard', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: '/products/lady-leopard-print-250.jpg', badge: '', available: true,
+    description: 'A soft pink leopard-print tee with a relaxed fit. A little bold, a lot of fun.',
+    options: { size: ['S', 'M', 'L', 'XL'] },
+  },
+  {
+    id: 'GC-LADY-08', name: 'Wrap Top — Dragon Print', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/lady-dragon-print-300.jpg', badge: 'New', available: true,
+    description: 'A statement black long-sleeve top with a white dragon print and side tie detail.',
+    options: { size: ['S', 'M', 'L'] },
+  },
+  {
+    id: 'GC-LADY-09', name: 'Off-Shoulder Top — Floral', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 300, image: '/products/lady-floral-offshoulder-300.jpg', badge: '', available: true,
+    description: 'A floral off-shoulder top with a soft drape. Pretty, relaxed and ready for any outing.',
+    options: { size: ['S', 'M', 'L'] },
+  },
+  {
+    id: 'GC-LADY-10', name: 'Tee — Pink Soda', categoryId: 'ladies-tops', category: "Ladies' Tops",
+    price: 250, image: '/products/lady-pink-soda-250.jpg', badge: '', available: true,
+    description: 'A crisp white tee with a Pink Soda print — casual, clean and full of personality.',
     options: { size: ['S', 'M', 'L', 'XL'] },
   },
 
@@ -120,11 +169,10 @@ const products = [
 
   // --- Bra tops ----------------------------------------------------------
   {
-    id: 'GC-BRA-CMP', name: 'Comfort Bra Top', categoryId: 'bra-tops', category: 'Bra Tops',
-    price: 300, image: '/products/bra-top-comfort.jpg', badge: 'Representative photo', available: true,
-    description: 'A soft, comfy bra top for everyday wear or light workouts.',
+    id: 'GC-BRA-CMP', name: 'Ruched Bra Top — Tan', categoryId: 'bra-tops', category: 'Bra Tops',
+    price: 250, image: '/products/bra-top-tan-ruched-250.jpg', badge: 'New', available: true,
+    description: 'A soft tan ruched bra top with side ties — comfy, supportive and easy to layer.',
     options: { size: ['S', 'M', 'L', 'XL'] },
-    stockPhoto: true,
   },
 
   // --- Crochet tops ------------------------------------------------------
