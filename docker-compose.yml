@@ -47,4 +47,4 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 172.31.254.0/24
+        - subnet: 172.16.7.0/24
