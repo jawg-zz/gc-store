@@ -34,13 +34,10 @@
 - Paystack smoke invoice 05efe63f-3dc0-4cc5-8aa7-6b50c5f266bc -> checkout URL verified reachable.
 - M-Pesa smoke invoice 30849de4-04e6-4877-95cd-8918429ac511 -> pending credentials, not charged.
 
-## Compose migration (pending)
-
-Dokploy currently builds as a Dockerfile application. To cut over, change the
-Dokploy service from application `buildType: dockerfile` to compose `sourceType`
-pointing at `docker-compose.yml` (single app service, port 3000, existing domain
-route via Traefik — no Caddy/Nginx). Set env vars in the Dokploy UI
-(`LAGO_URL`, `LAGO_API_KEY`, `LAGO_ADD_ON_CODE`, `PORT`, `REDIS_URL`,
-`SQLITE_PATH` — names only, no values here). Named volumes `sqlite-data` /
-`redis-data` persist. Do NOT perform the switch in this change; rollback =
-redeploy `Dockerfile.legacy` as application.
+## Deployment outcome (2026-11-28)
+- Live: https://georgina.spidmax.win — the TypeScript/Hono stack is deployed and verified.
+- Dokploy remains an **application** (sourceType github, buildType dockerfile), NOT a compose service. A compose service was attempted and deleted: this host has exhausted Docker bridge address pools, so compose could not create its stack network. `docker-compose.yml` is retained for local/other-host use (app + redis, healthchecks, volumes).
+- Persistent volume `georgina-store-data` mounted at `/data`; `SQLITE_PATH=/data/orders.db` so orders survive redeploys.
+- Env keys (values only in Dokploy): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH. `REDIS_URL` is NOT set on the application, so rate-limiting/idempotency use the in-process memory fallback (fine for single-instance dev).
+- Verified live: health 200, 26 products, static assets 200, checkout generates a real Paystack URL and ignores a forged client price, /api/order-status rejects bad ids.
+- M-Pesa still has placeholder Daraja credentials in Lago (see above). Not charged in tests.
