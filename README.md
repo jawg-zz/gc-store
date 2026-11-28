@@ -3,6 +3,23 @@
 Polished, minimal storefront for the Georgina Collections WhatsApp shop, backed by the
 Lago payment gateway at `https://lago-pay.spidmax.win` (M-Pesa STK push + Paystack cards).
 
+## Catalogue
+
+18 items across 8 categories: Polo Shirts, Classic T-Shirts, Ladies' Tops, Bodysuits,
+Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
+
+12 items have real photos from the Georgina Collections WhatsApp group. 6 are
+`comingSoon` placeholders (Bodysuits, Bra Tops, Crochet Tops x2, Crochet Accessories,
+Hoodies & Sweatpants): they render as typographic tiles with a `Coming soon` badge
+and a `Notify me` link (WhatsApp to +254759899617) instead of an add-to-bag button.
+Coming-soon items can never enter the cart or checkout — enforced client-side
+(they are not addable) and server-side (`POST /api/checkout` rejects them).
+
+## Browsing
+
+Category filter pills plus a search box filter the grid by name/category.
+Cart drawer is accessible (focus states, aria labels, Escape closes it).
+
 ## Run locally
 
 ```sh
@@ -20,10 +37,13 @@ Browser cart → `POST /api/checkout` → server:
 3. `createInvoice` — one fee with `unit_amount_cents = KES * 100` (correct minor units)
 4. `POST /api/v1/invoices/:id/payment_url` — Lago triggers STK push (M-Pesa) or returns
    a Paystack checkout URL
-5. Browser is handed the URL and polls `/api/order-status?invoiceId=...` if needed
+5. Browser is handed the URL and polls `/api/order-status?invoiceId=...` (every 4s,
+   up to 15 attempts) for the M-Pesa path
 
-The API key never leaves the server. Prices are validated server-side against the
-catalogue; the browser cannot set amounts.
+The cart is kept until payment is confirmed or the shopper clicks `Clear bag`
+explicitly. On confirmation the success state shows `Payment confirmed` plus the
+order reference. The API key never leaves the server. Prices are validated
+server-side against the catalogue; the browser cannot set amounts.
 
 ## Config
 
@@ -33,4 +53,11 @@ catalogue; the browser cannot set amounts.
 - `PORT` (default 3000)
 
 Images in `public/products/` are the shop's own photos from the Georgina Collections
-WhatsApp group. Prices are placeholders — confirm with Paulah before launch.
+WhatsApp group. Prices are placeholders — the 6 coming-soon items still need
+Paulah's confirmation before launch.
+
+## M-Pesa status
+
+Real M-Pesa charges do NOT work yet: the Lago provider record still has placeholder
+credentials (see DEPLOYMENT.md `To activate real M-Pesa`). Paystack cards are the
+verified rail.

@@ -4,8 +4,18 @@
 - URL: https://georgina.spidmax.win
 - GitHub: https://github.com/jawg-zz/gc-store
 - Dokploy applicationId: G9zpvWLXPqGY5ahFdbt4g (project Spidmax / production)
-- Images: the shop's own polo/tee photos, pulled from the Georgina Collections WhatsApp group.
+- Images: the shop's own photos, pulled from the Georgina Collections WhatsApp group — polos, tees, and ladies-tops now have photos; categories 4–8 (Bodysuits, Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants) are photo-less by design for now (coming-soon tiles).
 - Prices are placeholders (polos KSh 1,800 / tees KSh 1,200) — confirm with Paulah before launch.
+
+## Catalogue & coming-soon
+- 18 items / 8 categories; 12 with photos, 6 `comingSoon` (typographic tiles + `Notify me` WhatsApp link, never enter cart/checkout — client + server enforced).
+- For Paulah to launch a coming-soon item: add its photo to `public/products/`, set its `image` and `comingSoon: false` in `products.js`, and confirm its price.
+
+## Frontend
+- Category filter pills + search box filter the grid.
+- Cart persists until payment confirmed (order-status poll) or explicit `Clear bag`.
+- Order-status polling: every 4s x 15; success shows payment-confirmed + order reference.
+- Accessibility: focus states, aria labels, Escape closes cart/status overlays.
 
 ## Payments
 - Gateway: Lago at https://lago-pay.spidmax.win (REST /api/v1 + /api/graphql).

@@ -13,6 +13,7 @@ const products = [
     image: '/products/polo-navy-3.jpg',
     badge: 'Bestseller',
     description: 'A crisp navy polo with the signature 3 detail. Smart, comfortable and easy to style for any occasion.',
+    comingSoon: false,
   },
   {
     id: 'polo-navy-stripe',
@@ -22,6 +23,7 @@ const products = [
     image: '/products/polo-navy-stripe.jpg',
     badge: '',
     description: 'Fine white stripes on deep navy. A timeless, versatile polo that works with jeans or chinos.',
+    comingSoon: false,
   },
   {
     id: 'polo-white',
@@ -31,6 +33,7 @@ const products = [
     image: '/products/polo-white.jpg',
     badge: 'New',
     description: 'Clean, minimal and endlessly wearable. The white polo every wardrobe needs.',
+    comingSoon: false,
   },
   {
     id: 'polo-pink',
@@ -40,6 +43,7 @@ const products = [
     image: '/products/polo-pink.jpg',
     badge: '',
     description: 'A soft pink polo with a relaxed feel. Dress it up or down — it always lands well.',
+    comingSoon: false,
   },
   {
     id: 'polo-blue-ana',
@@ -49,6 +53,7 @@ const products = [
     image: '/products/polo-blue-ana.jpg',
     badge: '',
     description: 'Rich royal blue with a minimal chest mark. Bold without trying too hard.',
+    comingSoon: false,
   },
   {
     id: 'polo-white-stripe',
@@ -58,6 +63,7 @@ const products = [
     image: '/products/polo-white-stripe.jpg',
     badge: '',
     description: 'Navy and red stripes on a white base. A sporty, classic look that never expires.',
+    comingSoon: false,
   },
   {
     id: 'polo-blue-heavy',
@@ -67,6 +73,7 @@ const products = [
     image: '/products/polo-blue-heavy.jpg',
     badge: '',
     description: 'A deep blue polo with a clean, confident fit. Made for everyday wear.',
+    comingSoon: false,
   },
   {
     id: 'polo-red-3',
@@ -76,6 +83,7 @@ const products = [
     image: '/products/polo-red-3.jpg',
     badge: '',
     description: 'Statement red with the number 3 detail. For the days you want to stand out.',
+    comingSoon: false,
   },
   {
     id: 'tee-cloqs-navy',
@@ -85,6 +93,7 @@ const products = [
     image: '/products/tee-cloqs-navy.jpg',
     badge: 'Bestseller',
     description: 'A navy everyday tee with a subtle Cloqs print. Simple, stylish, versatile.',
+    comingSoon: false,
   },
   {
     id: 'tee-gecko-navy',
@@ -94,10 +103,91 @@ const products = [
     image: '/products/tee-gecko-navy.jpg',
     badge: '',
     description: 'Playful gecko graphic on a deep navy tee. Casual and full of character.',
+    comingSoon: false,
+  },
+  {
+    id: 'ladies-top-1',
+    name: "Ladies' Top — Classy Fit 1",
+    category: "Ladies' Tops",
+    price: 300,
+    image: '/products/ladies-tops-1.jpg',
+    badge: 'New',
+    description: "A classy ladies' top with a flattering everyday fit. Easy to dress up or down.",
+    comingSoon: false,
+  },
+  {
+    id: 'ladies-top-2',
+    name: "Ladies' Top — Classy Fit 2",
+    category: "Ladies' Tops",
+    price: 300,
+    image: '/products/ladies-tops-2.jpg',
+    badge: 'New',
+    description: "Another classy ladies' top in a soft, comfortable cut. Pairs well with jeans or skirts.",
+    comingSoon: false,
+  },
+  {
+    id: 'bodysuit-classic',
+    name: 'Classic Bodysuit',
+    category: 'Bodysuits',
+    price: 250,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A smooth, supportive bodysuit that stays tucked and flatters every figure. Photos coming soon.',
+    comingSoon: true,
+  },
+  {
+    id: 'bra-top-sport',
+    name: 'Comfort Bra Top',
+    category: 'Bra Tops',
+    price: 300,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A soft, comfy bra top for everyday wear or light workouts. Photos coming soon.',
+    comingSoon: true,
+  },
+  {
+    id: 'crochet-halter-top',
+    name: 'Crochet Halter Top',
+    category: 'Crochet Tops',
+    price: 350,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A handmade crochet halter top, perfect for warm days and beach outings. Photos coming soon.',
+    comingSoon: true,
+  },
+  {
+    id: 'crochet-cowl-top',
+    name: 'Crochet Cowl Top',
+    category: 'Crochet Tops',
+    price: 450,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A cosy handmade crochet cowl top with a soft drape. Photos coming soon.',
+    comingSoon: true,
+  },
+  {
+    id: 'crochet-tote-bag',
+    name: 'Crochet Tote Handbag',
+    category: 'Crochet Accessories',
+    price: 450,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A handmade crochet tote handbag — roomy, sturdy and full of character. Photos coming soon.',
+    comingSoon: true,
+  },
+  {
+    id: 'hoodie-classic',
+    name: 'Classic Hoodie Jumper',
+    category: 'Hoodies & Sweatpants',
+    price: 450,
+    image: null,
+    badge: 'Coming soon',
+    description: 'A warm, comfy hoodie jumper for chilly days and laid-back weekends. Photos coming soon.',
+    comingSoon: true,
   },
 ];
 
-const categories = ['All', 'Polo Shirts', 'Classic T-Shirts'];
+const categories = ['All', 'Polo Shirts', 'Classic T-Shirts', "Ladies' Tops", 'Bodysuits', 'Bra Tops', 'Crochet Tops', 'Crochet Accessories', 'Hoodies & Sweatpants'];
 
 function findById(id) {
   return products.find((p) => p.id === id) || null;

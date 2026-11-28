@@ -58,6 +58,7 @@ function validateCheckout(body) {
     const product = findById(item.id);
     const qty = Number(item.quantity);
     if (!product || !Number.isInteger(qty) || qty < 1 || qty > 99) return 'Invalid cart item';
+    if (product.comingSoon) return 'Some items are not available yet';
     clean.push({ id: product.id, name: product.name, price: product.price, quantity: qty });
     total += product.price * qty;
   }
