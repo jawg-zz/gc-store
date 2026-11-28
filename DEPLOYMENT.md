@@ -33,3 +33,14 @@
 ## Test artifacts (unpaid)
 - Paystack smoke invoice 05efe63f-3dc0-4cc5-8aa7-6b50c5f266bc -> checkout URL verified reachable.
 - M-Pesa smoke invoice 30849de4-04e6-4877-95cd-8918429ac511 -> pending credentials, not charged.
+
+## Compose migration (pending)
+
+Dokploy currently builds as a Dockerfile application. To cut over, change the
+Dokploy service from application `buildType: dockerfile` to compose `sourceType`
+pointing at `docker-compose.yml` (single app service, port 3000, existing domain
+route via Traefik — no Caddy/Nginx). Set env vars in the Dokploy UI
+(`LAGO_URL`, `LAGO_API_KEY`, `LAGO_ADD_ON_CODE`, `PORT`, `REDIS_URL`,
+`SQLITE_PATH` — names only, no values here). Named volumes `sqlite-data` /
+`redis-data` persist. Do NOT perform the switch in this change; rollback =
+redeploy `Dockerfile.legacy` as application.

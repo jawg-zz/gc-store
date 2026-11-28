@@ -1,5 +1,7 @@
 node_modules
-*.log
+.git
 .env
-test
-README.md
+dist
+coverage
+npm-debug.log
+tmp-authoritative

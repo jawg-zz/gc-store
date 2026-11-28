@@ -30,10 +30,27 @@ Cart drawer is accessible (focus states, aria labels, Escape closes it).
 ## Run locally
 
 ```sh
-LAGO_URL=https://lago-pay.spidmax.win LAGO_API_KEY=<key> PORT=3000 npm start
+npm install
+npm run dev
 ```
 
-No dependencies to install — uses Node built-ins only (Node 18+).
+Dev runs with `tsx watch` on `src/index.ts`. Production path:
+
+```sh
+docker compose up --build
+```
+
+The legacy `node server.js` entrypoint still works for rollback.
+
+Tests: `npm test` (13 tests). Build: `npm run build` (`tsc`).
+
+## Architecture
+
+- Hono API + `serveStatic` for `public/`
+- Zod checkout validation
+- `node:sqlite` orders repo (interface + in-memory fallback)
+- Redis rate-limit (20/min) / idempotency with in-memory fallback
+
 
 ## Payment flow
 
@@ -54,10 +71,15 @@ server-side against the catalogue; the browser cannot set amounts.
 
 ## Config
 
-- `LAGO_URL` (default `https://lago-pay.spidmax.win`)
-- `LAGO_API_KEY` (required for payments)
-- `LAGO_ADD_ON_CODE` (default `georgina-collections`)
-- `PORT` (default 3000)
+| Var | Notes |
+| --- | --- |
+| `LAGO_URL` | Default `https://lago-pay.spidmax.win` |
+| `LAGO_API_KEY` | Required for payments |
+| `LAGO_ADD_ON_CODE` | Default `georgina-collections` |
+| `PORT` | Default `3000` |
+| `REDIS_URL` | Optional; in-memory fallback when unset/unreachable |
+| `SQLITE_PATH` | Default `./data/orders.db` (`/data/orders.db` in container) |
+| `SQLITE_DISABLE=1` | Force in-memory store |
 
 Images in `public/products/` are mostly the shop's own photos from the WhatsApp
 group; six representative stock photos are credited in `public/product-attribution.json`
