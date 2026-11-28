@@ -10,7 +10,7 @@ Bodysuits, Bra Tops, Crochet Tops, Crochet Accessories, Hoodies & Sweatpants.
 
 Catalogue follows ecommerce modelling conventions: stable `GC-*` SKUs that survive
 renames, `categoryId` + display label, whole-KES integer prices, explicit `available`
-status and optional size options. See `categoryDefs` in `products.js`.
+status and optional size options. See `categoryDefs` in `src/products.ts`.
 
 20 items have the shop's own photos from the WhatsApp group (including 10 new
 ladies' tops and a real bra top found in the group media). 5 previously
@@ -40,7 +40,7 @@ Dev runs with `tsx watch` on `src/index.ts`. Production path:
 docker compose up --build
 ```
 
-The legacy `node server.js` entrypoint still works for rollback.
+The TypeScript source is the only entrypoint (`src/index.ts` → `dist/index.js` in the container).
 
 Tests: `npm test` (13 tests). Build: `npm run build` (`tsc`).
 

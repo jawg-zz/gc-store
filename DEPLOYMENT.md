@@ -9,8 +9,8 @@
 
 ## Catalogue conventions
 - 34 items / 8 canonical categories; stable `GC-*` SKUs, `categoryId` + label, integer KES prices, optional size options, explicit `available` flag.
-- All 18 are currently purchasable. Unavailable items (`available: false`, or legacy `comingSoon: true`) render a typographic tile + `Notify me` WhatsApp link and are refused by checkout client- and server-side.
-- To add a real item: add its photo to `public/products/`, add a new `GC-*` SKU to `products.js` with its `categoryId`, and confirm the price with Paulah. To retire one, set `available: false` rather than deleting the SKU (keeps old carts/orders valid).
+- Currently 34 items: 26 purchasable, 8 unavailable ("coming soon"). Unavailable items (`available: false`, or legacy `comingSoon: true`) render a typographic tile + `Notify me` WhatsApp link and are refused by checkout client- and server-side.
+- To add a real item: add its photo to `public/products/`, add a new `GC-*` SKU to `src/products.ts` with its `categoryId`, and confirm the price with Paulah. To retire one, set `available: false` rather than deleting the SKU (keeps old carts/orders valid).
 
 ## Frontend
 - Category filter pills + search box filter the grid.
