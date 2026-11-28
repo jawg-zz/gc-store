@@ -38,6 +38,6 @@
 - Live: https://georgina.spidmax.win — the TypeScript/Hono stack is deployed and verified.
 - Dokploy remains an **application** (sourceType github, buildType dockerfile), NOT a compose service. A compose service was attempted and deleted: this host has exhausted Docker bridge address pools, so compose could not create its stack network. `docker-compose.yml` is retained for local/other-host use (app + redis, healthchecks, volumes).
 - Persistent volume `georgina-store-data` mounted at `/data`; `SQLITE_PATH=/data/orders.db` so orders survive redeploys.
-- Env keys (values only in Dokploy): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH. `REDIS_URL` is NOT set on the application, so rate-limiting/idempotency use the in-process memory fallback (fine for single-instance dev).
-- Verified live: health 200, 26 products, static assets 200, checkout generates a real Paystack URL and ignores a forged client price, /api/order-status rejects bad ids.
+- Env keys (values only in Dokploy): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH, REDIS_URL. Managed Dokploy Redis service `georgina-redis` (redisId XMwVsTqtltdt4qGF3Rwnn, appName georgina-redis-uo2luu) runs redis:7-alpine on dokploy-network; the app shares that network. `/api/health` reports `rateLimiter: "redis"` when connected.
+- Verified live: health 200 with `rateLimiter: "redis"`, 26 products, static assets 200, checkout generates a real Paystack URL and ignores a forged client price, idempotency replay returns `X-Idempotency-Replayed: true`, /api/order-status rejects bad ids.
 - M-Pesa still has placeholder Daraja credentials in Lago (see above). Not charged in tests.
