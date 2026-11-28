@@ -34,10 +34,12 @@
 - Paystack smoke invoice 05efe63f-3dc0-4cc5-8aa7-6b50c5f266bc -> checkout URL verified reachable.
 - M-Pesa smoke invoice 30849de4-04e6-4877-95cd-8918429ac511 -> pending credentials, not charged.
 
-## Deployment outcome (2026-11-28)
-- Live: https://georgina.spidmax.win — the TypeScript/Hono stack is deployed and verified.
-- Dokploy remains an **application** (sourceType github, buildType dockerfile), NOT a compose service. A compose service was attempted and deleted: this host has exhausted Docker bridge address pools, so compose could not create its stack network. `docker-compose.yml` is retained for local/other-host use (app + redis, healthchecks, volumes).
-- Persistent volume `georgina-store-data` mounted at `/data`; `SQLITE_PATH=/data/orders.db` so orders survive redeploys.
-- Env keys (values only in Dokploy): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH, REDIS_URL. Managed Dokploy Redis service `georgina-redis` (redisId XMwVsTqtltdt4qGF3Rwnn, appName georgina-redis-uo2luu) runs redis:7-alpine on dokploy-network; the app shares that network. `/api/health` reports `rateLimiter: "redis"` when connected.
-- Verified live: health 200 with `rateLimiter: "redis"`, 26 products, static assets 200, checkout generates a real Paystack URL and ignores a forged client price, idempotency replay returns `X-Idempotency-Replayed: true`, /api/order-status rejects bad ids.
-- M-Pesa still has placeholder Daraja credentials in Lago (see above). Not charged in tests.
+## Deployment outcome (2026-11-28, final)
+- Live: https://georgina.spidmax.win — deployed as a **single Dokploy Compose service** `georgina-store-stack` (composeId Tdyivwxnif3NyfSxd-AdQ, appName georgina-store-stack-6mfsqh) in Spidmax/production.
+- Both services live in that one stack: `app` (TypeScript/Hono) and `redis` (redis:7-alpine with --requirepass from `REDIS_PASSWORD`). Traefik routes only via Dokploy labels on dokploy-network — no host `ports:` mapping (it collides with other services on this host).
+- Network: explicit `10.1.0.0/24` stack subnet (avoids exhausted Docker predefined pools) + external `dokploy-network` for Traefik.
+- Volumes: `sqlite-data` (/data, orders.db) and `redis-data` persist under the stack.
+- Env keys (values in Dokploy only): LAGO_URL, LAGO_API_KEY, LAGO_ADD_ON_CODE, PORT, NODE_ENV, SQLITE_PATH, REDIS_PASSWORD. REDIS_URL is composed inside the stack from REDIS_PASSWORD.
+- Obsolete standalone application and managed Redis service were deleted; the domain route was moved to the stack.
+- Verified live: /api/health reports `rateLimiter: "redis"`, 26 products, static assets 200, checkout generates a real Paystack URL ignoring forged prices, idempotency replay returns `X-Idempotency-Replayed: true`.
+- M-Pesa still has placeholder Daraja credentials in Lago. No real charges in tests.
