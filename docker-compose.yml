@@ -1,8 +1,11 @@
 services:
   app:
     build: .
-    ports:
-      - "3000:3000"
+    # No host `ports:` mapping: Traefik routes to the container via Dokploy
+    # labels on dokploy-network. Publishing 3000 collides with other services
+    # on this busy host and is unnecessary in production.
+    expose:
+      - "3000"
     # Env comes from the deployment platform (Dokploy UI) or a local .env
     # supplied at `docker compose --env-file .env up`. No committed env_file:
     # entry: a missing .env would abort the whole stack at boot.
