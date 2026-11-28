@@ -1,0 +1,13 @@
+{
+  "name": "georgina-collections-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Georgina Collections storefront with Lago (M-Pesa + Paystack) checkout",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
