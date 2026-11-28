@@ -128,6 +128,11 @@ async function idemSet(key: string, value: Omit<CachedResponse, 'expiresAt'>): P
   idemMemory.set(key, record);
 }
 
+// Safe diagnostic: exposes only which backend is active, never credentials.
+export function rateLimitBackend(): 'redis' | 'memory' {
+  return redis ? 'redis' : 'memory';
+}
+
 export async function rateLimitCheckout(c: Context, next: Next): Promise<Response | void> {
   const windowId = Math.floor(Date.now() / WINDOW_MS);
   const rlKey = `rl:checkout:${clientIp(c)}:${windowId}`;

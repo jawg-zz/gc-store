@@ -13,14 +13,19 @@ import {
 } from './gateway.js';
 import { validateCheckout } from './validation.js';
 import { createRepository } from './db.js';
-import { rateLimitCheckout } from './rateLimit.js';
+import { rateLimitCheckout, rateLimitBackend } from './rateLimit.js';
 
 export const app = new Hono();
 
 const repository = createRepository();
 
 app.get('/api/health', (c) => {
-  return c.json({ ok: true, gateway: configured(), service: 'gc-store' });
+  return c.json({
+    ok: true,
+    gateway: configured(),
+    service: 'gc-store',
+    rateLimiter: rateLimitBackend(),
+  });
 });
 
 app.get('/api/products', (c) => {
